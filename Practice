@@ -1,97 +1,110 @@
-                                                        1. Print 1 to 10 using for
+                                                   1. Find the largest number in an array
+let nums = [10, 25, 8, 99, 3];
+let largest = nums[0];
 
-for (let i = 1; i <= 10; i++) {
-  console.log(i);
-}
-
-
-
-                                                       2. Print even numbers between 1 to 20
-for (let i = 2; i <= 20; i += 2) {
-  console.log(i);
-}
-
-
-
-                                                       3. Reverse a string using loop
-let str = "Zohaib";
-let reversed = "";
-
-for (let i = str.length - 1; i >= 0; i--) {
-  reversed += str[i];
-}
-
-console.log(reversed);
-
-
-
-                                                       4. Sum of all numbers in an array
-let numbers = [1, 2, 3, 4, 5];
-let sum = 0;
-
-for (let i = 0; i < numbers.length; i++) {
-  sum += numbers[i];
-}
-
-console.log("Sum =", sum);
-
-
-
-                                                       5. Print all characters of a name using for-of
-let name = "Zohaib";
-
-for (let char of name) {
-  console.log(char);
-}
-
-
-
-                                                       6. Print all object keys and values using for-in
-let student = { name: "Zohaib", age: 20, city: "Swabi" };
-
-for (let key in student) {
-  console.log(key + ":", student[key]);
-}
-
-
-
-                                                       7. Use continue to skip a specific number
-for (let i = 1; i <= 10; i++) {
-  if (i === 5) continue;  // Skip 5
-  console.log(i);
-}
-
-
-
-                                                       8. Guess number game – use while to ask until correct
-let correctNumber = 7;
-let guess;
-
-while (guess !== correctNumber) {
-  guess = parseInt(prompt("Guess the number (1-10):"));
-}
-
-console.log("🎉 Correct Guess!");
-
-
-
-                                                       9. Pattern: Print triangle using *
-let rows = 5;
-
-for (let i = 1; i <= rows; i++) {
-  console.log("*".repeat(i));
-}
-
-
-
-                                                       10. Sum of even numbers in an array using forEach
-let nums = [1, 2, 3, 4, 5, 6];
-let evenSum = 0;
-
-nums.forEach(num => {
-  if (num % 2 === 0) {
-    evenSum += num;
+for (let i = 1; i < nums.length; i++) {
+  if (nums[i] > largest) {
+    largest = nums[i];
   }
-});
+}
+console.log("Largest:", largest);
 
-console.log("Sum of even numbers =", evenSum);
+
+
+                                                   2. Count vowels in a string
+let str = "Zohaib Khan";
+let count = 0;
+let vowels = "aeiouAEIOU";
+
+for (let char of str) {
+  if (vowels.includes(char)) {
+    count++;
+  }
+}
+console.log("Vowels:", count);
+
+
+
+                                                   3. Check if a number is prime
+let num = 13;
+let isPrime = true;
+
+for (let i = 2; i <= num / 2; i++) {
+  if (num % i === 0) {
+    isPrime = false;
+    break;
+  }
+}
+console.log(num + " is prime?", isPrime);
+
+
+
+                                                   4. Factorial of a number
+let n = 5;
+let fact = 1;
+
+for (let i = 1; i <= n; i++) {
+  fact *= i;
+}
+console.log("Factorial:", fact);
+
+
+
+                                                   5. Find the longest word in an array
+let words = ["apple", "banana", "mango", "watermelon"];
+let longest = words[0];
+
+for (let word of words) {
+  if (word.length > longest.length) {
+    longest = word;
+  }
+}
+console.log("Longest word:", longest);
+
+
+
+                                                   6. Palindrome check (same forward & backward)
+let word = "madam";
+let reversed = word.split("").reverse().join("");
+
+if (word === reversed) {
+  console.log("Palindrome ✅");
+} else {
+  console.log("Not a Palindrome ❌");
+}
+
+
+
+                                                   7. Multiplication Table (5 × 1 … 5 × 10)
+let num2 = 5;
+
+for (let i = 1; i <= 10; i++) {
+  console.log(`${num2} x ${i} = ${num2 * i}`);
+}
+
+
+
+                                                   8. Remove duplicates from an array
+let arr = [1, 2, 2, 3, 4, 4, 5];
+let unique = [];
+
+for (let num of arr) {
+  if (!unique.includes(num)) {
+    unique.push(num);
+  }
+}
+console.log(unique);
+
+
+
+                                                    9. Count how many times a character appears
+let text = "javascript";
+let charToFind = "a";
+let countChar = 0;
+
+for (let char of text) {
+  if (char === charToFind) {
+    countChar++;
+  }
+}
+console.log(`'${charToFind}' appears ${countChar} times`);
